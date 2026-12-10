@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PARKO - parkowanie w Borowinie</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="naglowek">
+    <span class="logo">PARKO</span>
+    <span id="zalogowany-jako" class="ukryty"></span>
+    <button id="btn-wyloguj" class="link ukryty" type="button">Wyloguj</button>
+  </header>
+
+  <nav id="nawigacja" class="nawigacja ukryty">
+    <button id="nav-postoj" type="button">Postój</button>
+    <button id="nav-portfel" type="button">Portfel</button>
+    <button id="nav-pojazdy" type="button">Pojazdy</button>
+  </nav>
+
+  <main>
+    <!-- Logowanie -->
+    <section id="ekran-logowania" class="ekran">
+      <h1>Zaloguj się</h1>
+      <label for="login">Login</label>
+      <input id="login" type="text" autocomplete="username">
+      <label for="haslo">Hasło</label>
+      <input id="haslo" type="password" autocomplete="current-password">
+      <button id="btn-zaloguj" class="glowny" type="button">Zaloguj</button>
+      <p id="komunikat-logowania" class="komunikat" role="alert"></p>
+    </section>
+
+    <!-- M-03 Rozpocznij postój -->
+    <section id="ekran-start" class="ekran ukryty">
+      <h1>Rozpocznij postój</h1>
+
+      <label for="pojazd">Pojazd</label>
+      <select id="pojazd"></select>
+      <button id="link-dodaj-pojazd" class="link" type="button">+ Dodaj pojazd</button>
+
+      <fieldset class="strefy">
+        <legend>Strefa</legend>
+        <label><input id="strefa-a" type="radio" name="strefa" value="A" checked> A</label>
+        <label><input id="strefa-b" type="radio" name="strefa" value="B"> B</label>
+      </fieldset>
+
+      <label for="czas">Czas postoju: <span id="czas-wartosc">60 min</span></label>
+      <input id="czas" type="range" min="15" max="240" step="15" value="60">
+      <p id="godzina-konca" class="pomoc"></p>
+
+      <p class="koszt">Koszt: <strong id="pole-koszt">-</strong></p>
+      <p><span id="saldo"></span> <button id="link-doladuj" class="link" type="button">Doładuj</button></p>
+
+      <button id="btn-start-session" class="glowny" type="button" disabled>Start</button>
+      <p id="komunikat-start" class="komunikat" role="alert"></p>
+    </section>
+
+    <!-- Trwająca sesja -->
+    <section id="ekran-sesja" class="ekran ukryty">
+      <h1>Twój postój</h1>
+      <p>Status: <strong id="status-sesji"></strong></p>
+      <p>Pojazd: <span id="sesja-pojazd"></span>, strefa <span id="sesja-strefa"></span></p>
+      <p>Koniec postoju: <span id="koniec-sesji"></span></p>
+      <p>Pobrano: <span id="sesja-koszt"></span></p>
+
+      <div id="akcje-sesji">
+        <label for="przedluzenie">Przedłuż o</label>
+        <select id="przedluzenie">
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="60">60 min</option>
+        </select>
+        <button id="btn-extend-session" type="button">Przedłuż</button>
+        <button id="btn-stop-session" type="button">Zakończ postój</button>
+      </div>
+      <button id="btn-nowa-sesja" class="link ukryty" type="button">Nowy postój</button>
+      <p id="komunikat-sesja" class="komunikat" role="alert"></p>
+    </section>
+
+    <!-- Portfel -->
+    <section id="ekran-portfel" class="ekran ukryty">
+      <h1>Portfel</h1>
+      <p>Saldo: <strong id="saldo-portfel"></strong></p>
+      <label for="kwota-doladowania">Kwota doładowania (zł)</label>
+      <input id="kwota-doladowania" type="text" inputmode="decimal" placeholder="np. 50,00">
+      <button id="btn-doladuj" class="glowny" type="button">Doładuj</button>
+      <p id="komunikat-portfel" class="komunikat" role="alert"></p>
+    </section>
+
+    <!-- Pojazdy -->
+    <section id="ekran-pojazdy" class="ekran ukryty">
+      <h1>Pojazdy</h1>
+      <ul id="lista-pojazdow"></ul>
+      <label for="nr-rej">Numer rejestracyjny</label>
+      <input id="nr-rej" type="text" placeholder="np. WX 1234A">
+      <button id="btn-dodaj-pojazd" class="glowny" type="button">Dodaj pojazd</button>
+      <p id="komunikat-pojazdy" class="komunikat" role="alert"></p>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <span id="wersja"></span>
+    <span id="czas-testowy"></span>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

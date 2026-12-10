@@ -1,0 +1,108 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f3f5f7;
+  color: #1d2733;
+}
+
+.naglowek {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: #1f4e79;
+  color: #fff;
+}
+
+.logo { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.08em; margin-right: auto; }
+
+.nawigacja {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  background: #dde6ee;
+}
+
+.nawigacja button {
+  border: 0;
+  background: transparent;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.nawigacja button.aktywny { background: #fff; border-radius: 6px; font-weight: 600; }
+
+main { max-width: 440px; margin: 1.5rem auto; padding: 0 1rem; }
+
+.ekran {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+h1 { font-size: 1.3rem; margin-top: 0; }
+
+label { display: block; margin-top: 0.8rem; font-size: 0.9rem; }
+
+input[type="text"], input[type="password"], select {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #b8c4cf;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+input[type="range"] { width: 100%; }
+
+.strefy { border: 0; padding: 0; margin-top: 0.8rem; }
+.strefy label { display: inline-block; margin-right: 1rem; }
+
+button.glowny {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.65rem;
+  border: 0;
+  border-radius: 6px;
+  background: #1f4e79;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button.glowny:disabled { background: #9aa9b7; cursor: not-allowed; }
+
+button.link {
+  border: 0;
+  background: none;
+  color: #1f4e79;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.naglowek button.link { color: #fff; }
+
+#akcje-sesji button { margin-top: 0.75rem; padding: 0.5rem 0.9rem; }
+
+.koszt { font-size: 1.1rem; }
+.pomoc { color: #5a6b7b; font-size: 0.85rem; margin: 0.25rem 0 0; }
+.komunikat { min-height: 1.2em; color: #a61b1b; }
+.komunikat.ok { color: #1c6b34; }
+
+.stopka {
+  display: flex;
+  justify-content: space-between;
+  max-width: 440px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+  color: #6b7a88;
+  font-size: 0.8rem;
+}
+
+.ukryty { display: none !important; }
